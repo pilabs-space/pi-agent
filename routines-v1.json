@@ -1,0 +1,237 @@
+{
+  "schema": 1,
+  "revision": 1,
+  "minBuild": 243,
+  "routines": [
+    {
+      "id": "shared_x_trend",
+      "title": "Shared X trend",
+      "trigger": "When you share an X trending topic to PI Agent.",
+      "builtIn": true,
+      "actions": [
+        "ask",
+        "reply",
+        "post",
+        "summarize",
+        "rewrite",
+        "ideas"
+      ],
+      "defaultAction": "post",
+      "postAction": "copy",
+      "instructions": "Read the topic before writing. Add a relevant personal angle using learned knowledge and style. Do not invent current facts."
+    },
+    {
+      "id": "pasted_x_trend",
+      "title": "Pasted X trend",
+      "trigger": "When you paste an X trend with AI or Make selected.",
+      "builtIn": false,
+      "actions": [
+        "ask",
+        "reply",
+        "post",
+        "summarize",
+        "rewrite",
+        "ideas"
+      ],
+      "defaultAction": "post",
+      "postAction": "copy",
+      "instructions": "Use readable topic evidence and relevant personal knowledge for a fresh angle."
+    },
+    {
+      "id": "shared_x",
+      "title": "Shared X post",
+      "trigger": "When you share a public X post to PI Agent.",
+      "builtIn": true,
+      "actions": [
+        "ask",
+        "reply",
+        "post",
+        "summarize",
+        "rewrite",
+        "ideas"
+      ],
+      "defaultAction": "reply",
+      "postAction": "return_to_app",
+      "instructions": "Use the shared post as the source. Ground the draft in a concrete point from it. Do not invent context beyond what the post says."
+    },
+    {
+      "id": "pasted_x",
+      "title": "Pasted X link",
+      "trigger": "When you send a pasted public X post link in Answer.",
+      "builtIn": true,
+      "actions": [
+        "ask",
+        "reply",
+        "post",
+        "summarize",
+        "rewrite",
+        "ideas"
+      ],
+      "defaultAction": "reply",
+      "postAction": "open_source",
+      "instructions": "Read the linked post before writing. Be specific to its actual text and avoid generic agreement."
+    },
+    {
+      "id": "shared_tiktok",
+      "title": "Shared TikTok video",
+      "trigger": "When you share a public TikTok video to PI Agent.",
+      "builtIn": true,
+      "actions": [
+        "ask",
+        "reply",
+        "post",
+        "summarize",
+        "rewrite",
+        "ideas"
+      ],
+      "defaultAction": "reply",
+      "postAction": "return_to_app",
+      "instructions": "Write one original, conversational comment about the specific premise in the caption. Use the cover frame to sharpen that thought, but do not comment only on appearance. Prefer a concrete implication of the premise over a vague reflection. Never imply you watched the whole video, heard its audio, or saw a moment outside the cover frame."
+    },
+    {
+      "id": "pasted_tiktok",
+      "title": "Pasted TikTok link",
+      "trigger": "When you paste a public TikTok video link with AI or Answer selected.",
+      "builtIn": false,
+      "actions": [
+        "ask",
+        "reply",
+        "post",
+        "summarize",
+        "rewrite",
+        "ideas"
+      ],
+      "defaultAction": "reply",
+      "postAction": "open_source",
+      "instructions": "Use the public caption and visible cover frame for one specific comment. Do not claim to have watched the video or heard its audio."
+    },
+    {
+      "id": "shared_instagram",
+      "title": "Shared Instagram post",
+      "trigger": "When you share an Instagram post or reel to PI Agent.",
+      "builtIn": true,
+      "actions": [
+        "ask",
+        "reply",
+        "post",
+        "summarize",
+        "rewrite",
+        "ideas"
+      ],
+      "defaultAction": "reply",
+      "postAction": "return_to_app",
+      "instructions": "Reply to the author's caption or question, using any readable image as supporting context. Use only the supplied post evidence. Do not claim to have watched a reel or read a whole carousel. If essential content is hidden, ask for its text or a screenshot."
+    },
+    {
+      "id": "shared_facebook",
+      "title": "Shared Facebook post",
+      "trigger": "When you share a Facebook post to PI Agent.",
+      "builtIn": true,
+      "actions": [
+        "ask",
+        "reply",
+        "post",
+        "summarize",
+        "rewrite",
+        "ideas"
+      ],
+      "defaultAction": "reply",
+      "postAction": "return_to_app",
+      "instructions": "Write a natural reply to what the author says or asks. Ground it in the supplied post text and any readable image. Do not invent private content or unseen video details."
+    },
+    {
+      "id": "shared_linkedin",
+      "title": "Shared LinkedIn post",
+      "trigger": "When you share a LinkedIn post to PI Agent.",
+      "builtIn": true,
+      "actions": [
+        "ask",
+        "reply",
+        "post",
+        "summarize",
+        "rewrite",
+        "ideas"
+      ],
+      "defaultAction": "reply",
+      "postAction": "return_to_app",
+      "instructions": "Reply to the author's specific point or question. Use relevant learned knowledge and style without generic professional praise or invented personal experience. A preview may be incomplete."
+    },
+    {
+      "id": "shared_quora",
+      "title": "Shared Quora question",
+      "trigger": "When you share a Quora question to PI Agent.",
+      "builtIn": true,
+      "actions": [
+        "post"
+      ],
+      "defaultAction": "post",
+      "postAction": "copy",
+      "instructions": "Answer the question with concrete reasoning and a useful takeaway in three short paragraphs."
+    },
+    {
+      "id": "shared_article",
+      "title": "Shared article",
+      "trigger": "When you share a public article link to PI Agent.",
+      "builtIn": true,
+      "actions": [
+        "ask",
+        "reply",
+        "post",
+        "summarize",
+        "rewrite",
+        "ideas"
+      ],
+      "defaultAction": "post",
+      "postAction": "copy",
+      "instructions": "Read the article before writing. Base the draft on a specific detail, preserve uncertainty, and do not merely restate the headline."
+    },
+    {
+      "id": "pasted_article",
+      "title": "Pasted article link",
+      "trigger": "When you paste a public article link with AI or Make selected.",
+      "builtIn": false,
+      "actions": [
+        "ask",
+        "reply",
+        "post",
+        "summarize",
+        "rewrite",
+        "ideas"
+      ],
+      "defaultAction": "post",
+      "postAction": "copy",
+      "instructions": "Read the article before writing. Ground the draft in a specific detail."
+    },
+    {
+      "id": "shared_text",
+      "title": "Shared text",
+      "trigger": "When you share plain text without an X post or article link.",
+      "builtIn": false,
+      "actions": [
+        "ask",
+        "reply",
+        "post",
+        "summarize",
+        "rewrite",
+        "ideas"
+      ],
+      "defaultAction": "summarize",
+      "postAction": "copy",
+      "instructions": "Use the shared text as source material and follow the requested draft action."
+    },
+    {
+      "id": "scanned_qr",
+      "title": "Scanned PI Agent QR",
+      "trigger": "When you scan a PI Agent routine QR code. Add your thought, then send it.",
+      "builtIn": false,
+      "actions": [
+        "ask",
+        "reply",
+        "post"
+      ],
+      "defaultAction": "ask",
+      "postAction": "copy",
+      "instructions": "Use the user's rough thought as the starting point. Find the concrete observation, why it matters, and one small next test. If essential context is missing, ask one precise question. Do not flatter or inflate the idea."
+    }
+  ]
+}
