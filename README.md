@@ -4,18 +4,31 @@
 
 | Package | Compatible app | Scope |
 | --- | --- | --- |
-| [routines-v2.json](./routines-v2.json) | 1.7.0 (build 244) and compatible later builds | Writing guidance and rules for shared web links |
+| [routines-v2.json](./routines-v2.json) | Revision 2 requires 1.8.1 (build 246) or a compatible later build | Writing guidance, web rules and six site readers |
 | [routines-v1.json](./routines-v1.json) | 1.6.5 (build 243) | Writing guidance for existing routines |
 
 ## How v2 handles a share
 
 Android handles dedicated routes first. These include image attachments, X, recognized social posts, Quora questions, TradingView, CoinMarketCap and supported markets. V2 checks the remaining shared web links before the generic article writer. Manual typing and pasting keep their own behavior. Disabling article automation, matching a custom routine or customizing its writing instructions takes priority over web rules.
 
-The first package keeps Medium and Substack on Write, uses the existing article reader and recovery process, and offers three follow-ups. Selecting a follow-up puts a question and the URL in the composer for review. Other destinations retain the previous behavior until a matching rule is added.
+Medium and Substack keep their Write action and article recovery. Selecting a follow-up puts a question and the URL in the composer for review. Older builds retain their compatible bundled or cached package.
+
+### Site readers in revision 2
+
+| Share | Opens | What the reader checks |
+| --- | --- | --- |
+| Reddit | AI for discussions, Answer for direct comment links | Visible post and comments, exact target and its parent when available. Short links resolve during the read in AI. |
+| YouTube | AI | Videos and Shorts. Timestamps require readable timed captions. Without them the answer is limited to metadata. |
+| Google Maps | Research | Place or route, directions link and possible published hours. No live traffic or automatic location lookup. |
+| Google News | Research | Headline from the page or share, then two relevant reports on distinct hosts. Similar excerpts are filtered. A missing headline requires the publisher link or headline text. |
+| GitHub | Research | Public repository metadata, README excerpt and license, or the selected issue or pull request and up to five discussion comments. |
+| Wikipedia | AI | Article or a linked section. Listed references are labeled as unchecked. |
+
+Use the corresponding built-in reader (`read_reddit`, `read_youtube`, `read_maps`, `read_news`, `read_github`, `read_wiki`) followed by `generate`. The app limits each to approved hosts. Only Wikipedia allows subdomain matching. The Maps rule on google.com, www.google.com and goo.gl requires the /maps prefix. News requires two source pages. The other site readers use one primary source and may fetch additional details. These tools perform their own checks. The generic reader sequence below applies to other web rules.
 
 ## Example additional rule
 
-The following example is illustrative. It is not active in revision 1. To try it, append this object to the `webRules` array, increment the revision and test on a compatible build.
+To try this example, append the object to the `webRules` array, increment the revision and test on a compatible build.
 
 ```json
 {
